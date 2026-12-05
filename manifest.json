@@ -1,0 +1,28 @@
+{
+  "id": "/baqala-pro/",
+  "name": "بقالة برو - Baqala Pro",
+  "short_name": "بقالة برو",
+  "description": "تطبيق خفيف لتسيير البقالة والمخزون والبيع بالباركود",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f2f2",
+  "theme_color": "#0d7a3e",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./ICON192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./ICON512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
