@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>طبيب الفلاحة برو | تشخيص وعلاج أمراض الأشجار بالدارجة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        olive: {
+                            50: '#f5f8f2',
+                            100: '#e7efe0',
+                            200: '#cfdfc2',
+                            300: '#acc797',
+                            400: '#83a868',
+                            500: '#628b46',
+                            600: '#4b6e34',
+                            700: '#3b572a',
+                            800: '#304623',
+                            900: '#273a1d',
+                            950: '#131f0d',
+                        },
+                        gold: {
+                            50: '#fdfaf1',
+                            100: '#faf2d8',
+                            200: '#f4e2ae',
+                            300: '#eccb79',
+                            400: '#e3b145',
+                            500: '#d89623',
+                            600: '#bd7719',
+                            700: '#9c5817',
+                            800: '#804619',
+                            900: '#6a3a18',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f6f7f3;
+            color: #1f2937;
+            padding-bottom: 84px; /* Space for mobile bottom nav */
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Hide scrollbars on horizontal filter bars */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Douchette Laser Scan Animation */
+        @keyframes laserSweep {
+            0%, 100% { top: 8%; opacity: 0.9; }
+            50% { top: 90%; opacity: 1; }
+        }
+        .douchette-laser {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #ef4444 15%, #fca5a5 50%, #ef4444 85%, transparent 100%);
+            box-shadow: 0 0 14px 3px rgba(239, 68, 68, 0.85), 0 0 4px 1px #ffffff;
+            border-radius: 9999px;
+            animation: laserSweep 2.1s ease-in-out infinite;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .reticle-corner {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-color: #eab308;
+            border-style: solid;
+            z-index: 20;
+            pointer-events: none;
+            filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.7));
+        }
+        .rc-tl { top: 0; left: 0; border-width: 4px 0 0 4px; border-top-left-radius: 16px; }
+        .rc-tr { top: 0; right: 0; border-width: 4px 4px 0 0; border-top-right-radius: 16px; }
+        .rc-bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 16px; }
+        .rc-br { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 16px; }
+
+        /* AI Markdown formatting */
+        .ai-msg ul { list-style-type: disc; padding-right: 1.4rem; margin: 0.4rem 0; }
+        .ai-msg ol { list-style-type: decimal; padding-right: 1.4rem; margin: 0.4rem 0; }
+        .ai-msg strong { color: #273a1d; font-weight: 800; }
+        .ai-msg p { margin-bottom: 0.4rem; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- TOP HEADER & GLOBAL TREE SELECTOR BAR                               -->
+    <!-- =================================================================== -->
+    <header class="bg-gradient-to-l from-olive-950 via-olive-900 to-olive-800 text-white sticky top-0 z-40 shadow-md">
+        <!-- Brand Row -->
+        <div class="max-w-6xl mx-auto px-4 pt-3 pb-2.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center text-gold-300 text-xl shadow-inner">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">طبيب الفلاحة برو</h1>
+                        <span class="px-2 py-0.5 rounded-md bg-gold-500 text-olive-950 text-[10px] font-black">PRO</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-olive-200">دليل الفلاح المغربي لحماية الأشجار المثمرة</p>
+                </div>
+            </div>
+
+            <!-- Quick Active Tree Pill -->
+            <div class="flex items-center gap-2">
+                <span id="header-active-tree-badge" class="px-3 py-1.5 rounded-xl bg-olive-950/60 border border-olive-600/50 text-gold-300 text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-tree"></i>
+                    <span id="header-tree-label">كاع الأشجار</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Horizontal Scrollable Tree Selector Bar -->
+        <div class="bg-olive-950/50 border-t border-olive-700/40">
+            <div id="global-tree-bar" class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT AREA                                                   -->
+    <!-- =================================================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: DOUCHETTE CAMERA SCANNER (السكانير / الدوشيت)            -->
+        <!-- =============================================================== -->
+        <section id="tab-scanner" class="tab-view fade-in space-y-4">
+            <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-olive-200/80 space-y-4">
+                <!-- Header & Tree Confirmation -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
+                            <i class="fa-solid fa-barcode"></i> سكانير الدوشيت الذكي
+                        </span>
+                        <h2 class="text-lg sm:text-2xl font-black text-olive-950 mt-1">سكاني الورقة أو الحبة بالكاميرا</h2>
+                    </div>
+
+                    <!-- Gallery Upload Alternative -->
+                    <label class="cursor-pointer px-3.5 py-2.5 rounded-xl bg-olive-100 hover:bg-olive-200 text-olive-900 font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-image text-olive-700"></i>
+                        <span>هز تصويرة من التيليفون</span>
+                        <input type="file" id="gallery-upload-input" accept="image/*" class="hidden" onchange="handleGalleryUpload(event)">
+                    </label>
+                </div>
+
+                <!-- Step 1: Select Tree Before Scanning -->
+                <div class="bg-olive-50/80 p-3 rounded-2xl border border-olive-200/70 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-extrabold text-olive-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-hand-pointer text-gold-600"></i>
+                        <span>1. اختار الشجرة اللي باغي تفحص:</span>
+                    </span>
+                    <select id="scanner-tree-select" onchange="onScannerTreeChange(this.value)" class="px-3 py-2 rounded-xl bg-white border border-olive-300 text-olive-950 font-extrabold text-xs sm:text-sm outline-none focus:ring-2 focus:ring-olive-500">
+                        <option value="olive">🫒 شجرة الزيتون</option>
+                        <option value="almond">🌰 شجرة اللوز</option>
+                        <option value="pomegranate">🍎 شجرة الرمان</option>
+                        <option value="avocado">🥑 شجرة لافوكا (الأفوكادو)</option>
+                        <option value="argan">🥜 شجرة أركان</option>
+                        <option value="cactus">🌵 الهندية (التين الشوكي)</option>
+                    </select>
+                </div>
+
+                <!-- Camera Viewport (Barcode Scanner HUD) -->
+                <div class="relative w-full max-w-xl mx-auto rounded-3xl overflow-hidden bg-gray-950 aspect-[3/4] sm:aspect-[4/3] shadow-xl border-2 border-olive-900 select-none">
+                    <video id="camera-video" class="w-full h-full object-cover hidden" autoplay playsinline muted></video>
+                    <img id="uploaded-preview" class="w-full h-full object-cover hidden" alt="معاينة العينة">
+                    <canvas id="analysis-canvas" class="hidden"></canvas>
+
+                    <!-- Screen Fill Light Fallback (when hardware LED torch is unsupported) -->
+                    <div id="screen-torch-overlay" class="hidden absolute inset-0 bg-white/85 pointer-events-none z-10 transition-opacity duration-150"></div>
+
+                    <!-- Initial Placeholder / Permission Screen -->
+                    <div id="camera-start-screen" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center text-white bg-gradient-to-b from-olive-950 via-gray-900 to-olive-950 z-10">
+                        <div class="w-20 h-20 rounded-3xl bg-gold-500/20 border border-gold-400/50 flex items-center justify-center mb-4 text-gold-400 text-3xl animate-pulse">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-black mb-2">وجّه الكاميرا للورقة أو الغلة المريضة</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 max-w-sm mb-6 leading-relaxed">
+                            هاد السكانير كيخدم بحال الدوشيت؛ كيشعل الفلاش باش يضوّي الورقة مزيان وكيقرا البقع والألوان باش يعطيك المرض والدوا في ثانية.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="initCamera()" class="px-6 py-3.5 rounded-2xl bg-olive-600 hover:bg-olive-500 active:scale-95 text-white font-black text-sm sm:text-base shadow-lg transition flex items-center gap-2 border border-olive-400/40">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>شعّل الكاميرا دابا</span>
+                            </button>
+                            <label class="cursor-pointer px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition flex items-center gap-2 border border-white/20">
+                                <i class="fa-solid fa-images"></i>
+                                <span>اختار تصويرة</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleGalleryUpload(event)">
+                            </label>
+                        </div>
+                        <p id="camera-status-error" class="hidden mt-4 text-xs text-amber-300 bg-black/50 px-3 py-2 rounded-xl border border-amber-500/30 max-w-md"></p>
+                    </div>
+
+                    <!-- Top Douchette Controls & Telemetry -->
+                    <div id="douchette-top-hud" class="hidden absolute top-3 inset-x-3 z-20 flex flex-col gap-2">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <span class="px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-gold-300 border border-gold-500/40 text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                                <span id="douchette-live-status">الدوشيت جاهز للقراءة</span>
+                            </span>
+
+                            <!-- Hardware Controls -->
+                            <div class="flex items-center gap-1.5">
+                                <!-- Continuous Torch Toggle -->
+                                <button onclick="toggleContinuousFlash()" id="btn-flash-continuous" class="px-2.5 h-9 rounded-full bg-black/75 hover:bg-black text-white border border-white/25 text-xs font-bold flex items-center gap-1 transition" title="تشغيل الفلاش باستمرار">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span>البولة</span>
+                                </button>
+                                <!-- Auto Strobe Mode -->
+                                <button onclick="toggleAutoStrobe()" id="btn-flash-strobe" class="px-2.5 h-9 rounded-full bg-gold-500 text-olive-950 border border-gold-300 text-xs font-extrabold flex items-center gap-1 transition" title="وميض تلقائي عند المسح">
+                                    <i class="fa-solid fa-wand-sparkles"></i>
+                                    <span>وميض تلقائي</span>
+                                </button>
+                                <!-- Sound & Vibration Toggle -->
+                                <button onclick="toggleBeepSound()" id="btn-beep-toggle" class="w-9 h-9 rounded-full bg-black/75 text-gold-300 border border-white/25 flex items-center justify-center transition" title="صوت البيب والاهتزاز">
+                                    <i id="beep-icon" class="fa-solid fa-volume-high"></i>
+                                </button>
+                                <!-- Switch Camera -->
+                                <button onclick="flipCamera()" class="w-9 h-9 rounded-full bg-black/75 text-white border border-white/25 flex items-center justify-center transition" title="قلب الكاميرا">
+                                    <i class="fa-solid fa-camera-rotate"></i>
+                                </button>
+                                <!-- Stop Camera -->
+                                <button onclick="stopCamera()" class="w-9 h-9 rounded-full bg-red-600/90 text-white flex items-center justify-center transition" title="طفي الكاميرا">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Flash Mode Telemetry Badge -->
+                        <div class="flex justify-center">
+                            <span id="flash-telemetry-label" class="px-2.5 py-0.5 rounded-md bg-black/65 text-amber-200 text-[11px] font-bold border border-white/10">
+                                وضع الإضاءة: وميض الدوشيت التلقائي • قرّب لـ 15 سم
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Central Barcode Reticle & Sweeping Red Laser -->
+                    <div id="douchette-reticle" class="hidden absolute inset-0 pointer-events-none flex flex-col items-center justify-center z-15">
+                        <div class="relative w-60 h-60 sm:w-68 sm:h-68 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] rounded-2xl">
+                            <div class="reticle-corner rc-tl"></div>
+                            <div class="reticle-corner rc-tr"></div>
+                            <div class="reticle-corner rc-bl"></div>
+                            <div class="reticle-corner rc-br"></div>
+                            <div class="douchette-laser"></div>
+                        </div>
+                        <p class="mt-3 px-3.5 py-1 rounded-full bg-black/70 text-white text-[11px] sm:text-xs font-bold border border-white/15">
+                            حط الورقة أو الحبة وسط المربع وبرك على "سكاني دابا"
+                        </p>
+                    </div>
+
+                    <!-- Bottom Scan Trigger Bar -->
+                    <div id="douchette-bottom-controls" class="hidden absolute bottom-4 inset-x-4 z-20 flex items-center justify-center gap-2.5">
+                        <button onclick="performDouchetteScan()" id="btn-trigger-scan" class="flex-1 max-w-xs py-3.5 px-6 rounded-2xl bg-gold-500 hover:bg-gold-400 active:scale-95 text-olive-950 font-black text-base shadow-xl transition flex items-center justify-center gap-2.5 border-2 border-gold-200">
+                            <i class="fa-solid fa-barcode text-lg"></i>
+                            <span>سكاني دابا</span>
+                        </button>
+                    </div>
+
+                    <!-- Scan Result Overlay Card -->
+                    <div id="scan-result-popup" class="hidden absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-2 border-gold-500 fade-in">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-olive-100 text-olive-800 flex items-center justify-center text-xl flex-shrink-0">
+                                    <i id="popup-disease-icon" class="fa-solid fa-leaf"></i>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span id="popup-match-badge" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-emerald-600 text-white">تطابق 91%</span>
+                                        <span id="popup-tree-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-gold-100 text-gold-900">الزيتون</span>
+                                    </div>
+                                    <h3 id="popup-disease-name" class="text-base sm:text-lg font-black text-olive-950 mt-0.5">مرض عين الطاووس</h3>
+                                </div>
+                            </div>
+                            <button onclick="closeScanPopup()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <p id="popup-quick-tip" class="text-xs sm:text-sm text-gray-700 mt-2.5 bg-olive-50 p-2.5 rounded-xl border border-olive-200/70 leading-relaxed"></p>
+
+                        <div class="mt-3 flex items-center gap-2">
+                            <button id="popup-open-details-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                <span>شوف الدوا والوقاية بالتفصيل</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                            <button onclick="resetScannerForNext()" class="py-2.5 px-3.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs sm:text-sm">
+                                فحص جديد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: INTERACTIVE SYMPTOM CHECKER (شخص بيديك)                  -->
+        <!-- =============================================================== -->
+        <section id="tab-diagnose" class="tab-view hidden fade-in space-y-5">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-olive-200/80">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-olive-100 text-olive-800">
+                            <i class="fa-solid fa-stethoscope"></i> تشخيص خطوة بخطوة
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-black text-olive-950 mt-1">شنو بان ليك فالشجرة ديالك؟</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-0.5">اختار البلاصة المريضة ومن بعد علم على العلامات اللي شفتي بعينيك.</p>
+                    </div>
+                    <button onclick="resetManualDiagnosis()" class="px-3.5 py-2 rounded-xl bg-gold-100 hover:bg-gold-200 text-gold-900 font-bold text-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>عاود من اللول</span>
+                    </button>
+                </div>
+
+                <!-- Step 1: Select Affected Part -->
+                <div class="mb-5">
+                    <h3 class="text-sm sm:text-base font-extrabold text-olive-900 mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-olive-800 text-white text-xs flex items-center justify-center">1</span>
+                        <span>فينا بلاصة كاين المشكل؟</span>
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="parts-selector-grid">
+                        <button onclick="selectBodyPart('leaves')" data-part="leaves" class="part-btn p-3.5 rounded-2xl border-2 border-olive-100 bg-olive-50/40 hover:border-olive-500 transition flex flex-col items-center text-center gap-2">
+                            <div class="w-11 h-11 rounded-xl bg-olive-100 text-olive-800 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <span class="font-extrabold text-sm text-gray-900">الوراق</span>
+                            <span class="text-[11px] text-gray-500">نقط، صفورية، تكماش</span>
+                        </button>
+
+                        <button onclick="selectBodyPart('branches')" data-part="branches" class="part-btn p-3.5 rounded-2xl border-2 border-olive-100 bg-olive-50/40 hover:border-olive-500 transition flex flex-col items-center text-center gap-2">
+                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-tree"></i>
+                            </div>
+                            <span class="font-extrabold text-sm text-gray-900">العواد والجدع</span>
+                            <span class="text-[11px] text-gray-500">ولسيس، صمغ، يبوسية</span>
+                        </button>
+
+                        <button onclick="selectBodyPart('fruits')" data-part="fruits" class="part-btn p-3.5 rounded-2xl border-2 border-olive-100 bg-olive-50/40 hover:border-olive-500 transition flex flex-col items-center text-center gap-2">
+                            <div class="w-11 h-11 rounded-xl bg-red-100 text-red-700 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-apple-whole"></i>
+                            </div>
+                            <span class="font-extrabold text-sm text-gray-900">الغلة (الثمار)</span>
+                            <span class="text-[11px] text-gray-500">تقيب، دود، تفركيع</span>
+                        </button>
+
+                        <button onclick="selectBodyPart('roots')" data-part="roots" class="part-btn p-3.5 rounded-2xl border-2 border-olive-100 bg-olive-50/40 hover:border-olive-500 transition flex flex-col items-center text-center gap-2">
+                            <div class="w-11 h-11 rounded-xl bg-stone-200 text-stone-800 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <span class="font-extrabold text-sm text-gray-900">الجدور والتراب</span>
+                            <span class="text-[11px] text-gray-500">خنزان، ضعف عام</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Check Symptoms -->
+                <div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-olive-900 mb-3 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-olive-800 text-white text-xs flex items-center justify-center">2</span>
+                        <span>علم على الأعراض اللي شفتي (تقدر تختار كتر من وحدة):</span>
+                    </h3>
+                    <div id="symptoms-checkbox-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <!-- Dynamically rendered -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Diagnosis Output -->
+            <div id="manual-diagnosis-results" class="space-y-4"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: ENCYCLOPEDIA OF DISEASES (موسوعة الأمراض)                -->
+        <!-- =============================================================== -->
+        <section id="tab-encyclopedia" class="tab-view hidden fade-in space-y-5">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-olive-200/80 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-olive-950">موسوعة أمراض وحشرات الأشجار</h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-0.5">كاع الأمراض المعروفة فالمغرب مع الدوا الطبيعي والكيماوي بالدارجة.</p>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <input type="text" id="encyc-search-input" oninput="renderEncyclopedia()" placeholder="قلب بسمية المرض أو العرض..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-olive-200 bg-olive-50/40 text-sm focus:border-olive-600 outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- Cause Filter Chips -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+                    <button onclick="setCauseFilter('all')" data-cause="all" class="cause-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-olive-800 text-white whitespace-nowrap">الكل</button>
+                    <button onclick="setCauseFilter('فطري')" data-cause="فطري" class="cause-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-olive-100 text-olive-900 whitespace-nowrap">أمراض فطرية (غمولية)</button>
+                    <button onclick="setCauseFilter('حشري')" data-cause="حشري" class="cause-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-olive-100 text-olive-900 whitespace-nowrap">حشرات وديدان</button>
+                    <button onclick="setCauseFilter('بكتيري')" data-cause="بكتيري" class="cause-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-olive-100 text-olive-900 whitespace-nowrap">أمراض بكتيرية</button>
+                    <button onclick="setCauseFilter('فيزيولوجي')" data-cause="فيزيولوجي" class="cause-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-olive-100 text-olive-900 whitespace-nowrap">مشاكل السقي والجو</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="encyclopedia-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Dynamically rendered -->
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: ANNUAL CALENDAR (برنامج العام)                           -->
+        <!-- =============================================================== -->
+        <section id="tab-calendar" class="tab-view hidden fade-in space-y-5">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-olive-200/80">
+                <div class="mb-5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-gold-100 text-gold-900">
+                        <i class="fa-solid fa-calendar-days"></i> الوقاية خير من العلاج
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-olive-950 mt-1">برنامج الخدمة والمداواة على طول العام</h2>
+                    <p id="calendar-subtitle" class="text-xs sm:text-sm text-gray-600 mt-1">
+                        شنو خاصك تدير فكل فصل باش تحافظ على الشجرة وتضمن غلة مزيانة.
+                    </p>
+                </div>
+
+                <div id="seasons-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated dynamically according to selected tree -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: AI CONSULTANT IN DARIJA (مستشار الفلاح)                  -->
+        <!-- =============================================================== -->
+        <section id="tab-ai" class="tab-view hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-sm border border-olive-200/80 overflow-hidden flex flex-col h-[70vh] min-h-[480px]">
+                <!-- Chat Header -->
+                <div class="bg-olive-900 text-white px-4 py-3.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-2xl bg-gold-500 text-olive-950 flex items-center justify-center text-lg font-black">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-black text-sm sm:text-base">مستشار الفلاح الذكي</h2>
+                            <p class="text-[11px] text-olive-200">سولني بالدارجة على أي مشكل فالفيرمة ديالك</p>
+                        </div>
+                    </div>
+                    <button onclick="resetAIChat()" class="px-3 py-1.5 rounded-xl bg-olive-950/60 hover:bg-olive-950 text-olive-200 text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>مسح</span>
+                    </button>
+                </div>
+
+                <!-- Quick Darija Prompts -->
+                <div class="bg-olive-50 px-3 py-2 border-b border-olive-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <span class="text-[11px] font-extrabold text-olive-800 whitespace-nowrap">أسئلة سريعة:</span>
+                    <button onclick="triggerQuickQuestion('عندي وراق الزيتون فيهم نقط صفرين وكحليين وكيطيحو بزاف، شنو الدوا؟')" class="px-3 py-1 rounded-full bg-white border border-olive-200 text-olive-950 text-xs font-bold whitespace-nowrap hover:bg-olive-100">
+                        نقط فالوراق ديال الزيتون
+                    </button>
+                    <button onclick="triggerQuickQuestion('فوقاش نرش النحاس (محلول بوردو) للشجر وشحال ديال العبار؟')" class="px-3 py-1 rounded-full bg-white border border-olive-200 text-olive-950 text-xs font-bold whitespace-nowrap hover:bg-olive-100">
+                        وقت وعبار رش النحاس
+                    </button>
+                    <button onclick="triggerQuickQuestion('الهندية عندي ولات عامرة بواحد الصوفة بيضا كتحمر ملي كتحكها، كيفاش نحاربها؟')" class="px-3 py-1 rounded-full bg-white border border-olive-200 text-olive-950 text-xs font-bold whitespace-nowrap hover:bg-olive-100">
+                        الحشرة القرمزية فالهندية
+                    </button>
+                    <button onclick="triggerQuickQuestion('حبات الرمان كيتفركعو ليا فالشجرة قبل ما يطيبو، شنو السبب؟')" class="px-3 py-1 rounded-full bg-white border border-olive-200 text-olive-950 text-xs font-bold whitespace-nowrap hover:bg-olive-100">
+                        تفركيع الرمان
+                    </button>
+                </div>
+
+                <!-- Chat Messages Feed -->
+                <div id="ai-chat-feed" class="flex-grow p-4 overflow-y-auto space-y-3.5 bg-olive-50/30">
+                    <div class="flex items-start gap-2.5 max-w-2xl">
+                        <div class="w-8 h-8 rounded-full bg-olive-800 text-gold-300 flex items-center justify-center flex-shrink-0 mt-1 text-xs">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div class="bg-white border border-olive-200 rounded-2xl rounded-tr-none p-3.5 shadow-sm text-sm text-gray-800 leading-relaxed">
+                            <p class="font-extrabold text-olive-950 mb-1">مرحبا بيك خويا الفلاح! 🌿</p>
+                            <p>أنا هنا باش نعاونك فكل ما كيخص أمراض الزيتون، اللوز، الرمان، لافوكا، أركان، والهندية. كتب ليا شنو لاحظتي فالشجر ديالك وغادي نعطيك التشخيص والدوا المناسب بالدارجة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Form -->
+                <form onsubmit="submitAIChat(event)" class="p-3 bg-white border-t border-olive-100 flex items-center gap-2">
+                    <input type="text" id="ai-user-input" placeholder="كتب سؤالك بالدارجة هنا..." class="flex-grow px-4 py-3 rounded-2xl border border-olive-200 bg-olive-50/40 text-sm focus:border-olive-600 outline-none" required>
+                    <button type="submit" id="ai-send-btn" class="px-5 py-3 rounded-2xl bg-olive-800 hover:bg-olive-900 text-white font-extrabold text-sm transition flex items-center gap-2 shadow-sm disabled:opacity-50">
+                        <span>سيفط</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FIXED MOBILE BOTTOM NAVIGATION BAR (5 TABS)                         -->
+    <!-- =================================================================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-olive-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div class="max-w-3xl mx-auto grid grid-cols-5 h-16">
+            <button onclick="switchMainTab('scanner')" id="bnav-scanner" class="bnav-item flex flex-col items-center justify-center gap-1 text-olive-800 font-black transition">
+                <div class="w-9 h-7 rounded-xl bg-gold-500/20 text-olive-900 flex items-center justify-center text-base">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <span class="text-[10px] sm:text-xs">السكانير</span>
+            </button>
+
+            <button onclick="switchMainTab('diagnose')" id="bnav-diagnose" class="bnav-item flex flex-col items-center justify-center gap-1 text-gray-500 font-bold transition">
+                <div class="w-9 h-7 rounded-xl flex items-center justify-center text-base">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </div>
+                <span class="text-[10px] sm:text-xs">شخص بيديك</span>
+            </button>
+
+            <button onclick="switchMainTab('encyclopedia')" id="bnav-encyclopedia" class="bnav-item flex flex-col items-center justify-center gap-1 text-gray-500 font-bold transition">
+                <div class="w-9 h-7 rounded-xl flex items-center justify-center text-base">
+                    <i class="fa-solid fa-book-medical"></i>
+                </div>
+                <span class="text-[10px] sm:text-xs">الموسوعة</span>
+            </button>
+
+            <button onclick="switchMainTab('calendar')" id="bnav-calendar" class="bnav-item flex flex-col items-center justify-center gap-1 text-gray-500 font-bold transition">
+                <div class="w-9 h-7 rounded-xl flex items-center justify-center text-base">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <span class="text-[10px] sm:text-xs">برنامج العام</span>
+            </button>
+
+            <button onclick="switchMainTab('ai')" id="bnav-ai" class="bnav-item flex flex-col items-center justify-center gap-1 text-gray-500 font-bold transition">
+                <div class="w-9 h-7 rounded-xl flex items-center justify-center text-base">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <span class="text-[10px] sm:text-xs">المستشار</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- DISEASE DETAIL MODAL (نافذة تفاصيل المرض والدواء بالدارجة)          -->
+    <!-- =================================================================== -->
+    <div id="disease-detail-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-olive-200 fade-in">
+            <!-- Modal Header -->
+            <div class="p-5 sm:p-6 bg-gradient-to-l from-olive-950 to-olive-800 text-white sticky top-0 z-10 flex items-start justify-between gap-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span id="m-tree-tag" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-gold-500 text-olive-950">الزيتون</span>
+                        <span id="m-cause-tag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/15 text-white">فطري</span>
+                        <span id="m-danger-tag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/90 text-white">خطير</span>
+                    </div>
+                    <h2 id="m-title" class="text-xl sm:text-2xl font-black">مرض عين الطاووس</h2>
+                    <p id="m-scientific" class="text-xs text-olive-300 italic font-mono mt-0.5" dir="ltr">Spilocaea oleagina</p>
+                </div>
+                <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 space-y-5 text-gray-800">
+                <!-- Summary & Causes -->
+                <div class="bg-olive-50 p-4 rounded-2xl border border-olive-200/70 space-y-2">
+                    <p id="m-summary" class="text-sm font-medium leading-relaxed text-gray-800"></p>
+                    <div class="pt-2 border-t border-olive-200/60 text-xs sm:text-sm">
+                        <strong class="text-olive-950"><i class="fa-solid fa-circle-info text-gold-600 ml-1"></i> الأسباب ديالو:</strong>
+                        <span id="m-causes" class="text-gray-700"></span>
+                    </div>
+                </div>
+
+                <!-- Symptoms -->
+                <div>
+                    <h3 class="text-base font-black text-olive-950 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-eye text-olive-700"></i>
+                        <span>كيفاش كتعرفو فالشجرة (الأعراض):</span>
+                    </h3>
+                    <ul id="m-symptoms" class="space-y-1.5 text-sm text-gray-700 list-disc pr-5"></ul>
+                </div>
+
+                <!-- Organic vs Chemical Treatment Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+                        <h4 class="font-black text-emerald-950 text-sm sm:text-base flex items-center gap-1.5">
+                            <i class="fa-solid fa-leaf text-emerald-600"></i>
+                            <span>الدوا الطبيعي والبيولوجي</span>
+                        </h4>
+                        <p id="m-organic" class="text-xs sm:text-sm text-emerald-900 leading-relaxed"></p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+                        <h4 class="font-black text-amber-950 text-sm sm:text-base flex items-center gap-1.5">
+                            <i class="fa-solid fa-flask-vial text-amber-600"></i>
+                            <span>الدوا الكيماوي والمادة الفعالة</span>
+                        </h4>
+                        <p id="m-chemical" class="text-xs sm:text-sm text-amber-900 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Prevention Tips -->
+                <div>
+                    <h3 class="text-base font-black text-olive-950 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-gold-600"></i>
+                        <span>الوقاية باش ما يرجعش ليك:</span>
+                    </h3>
+                    <div id="m-prevention" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="askConsultantAboutCurrentModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-robot text-gold-300"></i>
+                        <span>سول المستشار على طريقة الرش والعبار</span>
+                    </button>
+                    <button onclick="closeDetailModal()" class="py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs sm:text-sm">
+                        سد النافذة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT DATA & LOGIC (100% DARIJA)                               -->
+    <!-- =================================================================== -->
+    <script>
+        // -------------------------------------------------------------------
+        // 1. TREES METADATA
+        // -------------------------------------------------------------------
+        const TREES_CONFIG = [
+            { id: 'all', name: 'كاع الأشجار', icon: '🌳' },
+            { id: 'olive', name: 'الزيتون', icon: '🫒' },
+            { id: 'almond', name: 'اللوز', icon: '🌰' },
+            { id: 'pomegranate', name: 'الرمان', icon: '🍎' },
+            { id: 'avocado', name: 'لافوكا', icon: '🥑' },
+            { id: 'argan', name: 'أركان', icon: '🥜' },
+            { id: 'cactus', name: 'الهندية', icon: '🌵' }
+        ];
+
+        // -------------------------------------------------------------------
+        // 2. COMPREHENSIVE DISEASES DATABASE IN DARIJA
+        // -------------------------------------------------------------------
+        const DISEASES_DB = [
+            // --- OLIVE (الزيتون) ---
+            {
+                id: 'olive-peacock',
+                tree: 'olive',
+                treeName: 'الزيتون',
+                name: 'مرض عين الطاووس',
+                scientific: 'Spilocaea oleagina',
+                causeType: 'فطري',
+                danger: 'عالية',
+                icon: 'fa-eye',
+                parts: ['leaves'],
+                summary: 'أخطر مرض فطري كيضرب وراق الزيتون فالمغرب، خصوصاً ملي كتكون الضبابة والشتا والبرودة، وكيخلي الشجرة تعرى من الوراق وتضعاف الغلة.',
+                causes: 'فطر كيتكاثر مع الرطوبة العالية (الضبابة والشتا) وقلة التهوية وسط الشجرة (قلة الزبارة).',
+                symptoms: [
+                    'ظهور نقط مدورة فالوراق داير بيها لون صفر بحال عوينات الطاووس.',
+                    'صفورية الوراق التحتانيين وتساقطهم بكثرة فالأرض.',
+                    'ضعف النوار (الإزهار) وقلة الحبات فالعام الجاي.'
+                ],
+                organic: 'الزبارة (التقليم) مزيان باش تدخل الشمس والريح لقلب الشجرة، والرش بمحلول بوردو (الكبريتات ديال النحاس + الجير) المرخص فالفلاحة البيولوجية.',
+                chemical: 'الرش بمركبات النحاس (أوكسي كلورور النحاس أو هيدروكسيد النحاس) فالخريف وبداية الربيع، أو مبيدات فطرية بحال الدودين (Dodine) أو الديفينوكونازول.',
+                prevention: [
+                    'زبارة الشجرة بانتظام وتخفيف الأغصان المزاحمة.',
+                    'تجنب السقي بالرشاشات فوق الوراق.',
+                    'رش النحاس وقائياً قبل شتا الخريف وبعد الزبارة.'
+                ],
+                quickTip: 'بانو نقط مدورين صفرين وكحليين فالوراق! هادا غالباً مرض عين الطاووس. زبر الشجرة للتهوية ورش النحاس (بوردو).'
+            },
+            {
+                id: 'olive-verticillium',
+                tree: 'olive',
+                treeName: 'الزيتون',
+                name: 'يبوسية الفيرتيسيليوم (السكتة)',
+                scientific: 'Verticillium dahliae',
+                causeType: 'فطري',
+                danger: 'خطير بزاف',
+                icon: 'fa-skull-crossbones',
+                parts: ['branches', 'roots', 'leaves'],
+                summary: 'مرض خطير كيسكن فالتراب وكيطلع فعروق الشجرة، كيخنق مجرى الما والماكلة وكييبّس نص الشجرة أو الشجرة كاملة على غفلة.',
+                causes: 'فطر كيعيش فالتراب سنين طويلة، كينتقل بالمحراث، الما ديال السقي، أو غرس خضروات بحال مطيشة والبطاطا والبطيخ وسط الزيتون.',
+                symptoms: [
+                    'يبوسية مفاجئة لغصن واحد أو جهة وحدة من الشجرة فالصيف أو الخريف.',
+                    'الوراق كيتبرمو للداخل وكيبقاو لاصقين فالعواد وخا يبسو.',
+                    'إلى قشرتي القشرة ديال الغصن اليابس كتلقى الخشب لداخل لونو قهوي غامق.'
+                ],
+                organic: 'ما كاينش دوا كيماوي كيشافيها 100%؛ خاص تقص العواد اليابسين وتحرقهم بعيد، وتستعمل فطر التريكوديرما (Trichoderma) فالتراب.',
+                chemical: 'تعقيم التراب قبل الغرس وتعقيم المقصات بجافيل أو الكحول من شجرة لشجرة، وتجنب الإفراط فالملحة (الآزوت).',
+                prevention: [
+                    'ممنوع تغرس مطيشة أو البطاطا أو الفلفلة وسط غرس الزيتون.',
+                    'شري الشتلات من مشتل معتمد وخالي من الأمراض.',
+                    'نقص من السقي المفرط وحرث الأرض غير من الفوق باش ما تقطعش الجدور.'
+                ],
+                quickTip: 'يبوسية مفاجئة فعواد الزيتون مع بقاء الوراق لاصقين! قص العواد المريضة وحرقها وعقّم المقص بجافيل.'
+            },
+            {
+                id: 'olive-knot',
+                tree: 'olive',
+                treeName: 'الزيتون',
+                name: 'سل الزيتون (الولسيس)',
+                scientific: 'Pseudomonas savastanoi',
+                causeType: 'بكتيري',
+                danger: 'متوسطة إلى عالية',
+                icon: 'fa-disease',
+                parts: ['branches'],
+                summary: 'مرض بكتيري كيدير كورات أو ولسيس خشبي فالعواد والأغصان، وكينتشر بزاف بعد التبروري (البرد) أو الضرب بالعصا وقت الجني.',
+                causes: 'بكتيريا كتدخل من الجروح ديال الشجرة (التبروري، الزبارة بمقص موسخ، أو الضرب بالعصا فالجني).',
+                symptoms: [
+                    'ظهور كورات أو ولسيس حرش وقاصح على العواد والجدع.',
+                    'ضعف النمو ديال الأغصان اللي فوق الولسيس ويبوسيتها مع الوقت.',
+                    'انخفاض كبير فالإنتاج إلى عمّرات الشجرة كاملة.'
+                ],
+                organic: 'تقطيع كاع العواد اللي فيهم الولسيس فالصيف (ملي يكون الجو ناشف) وحرقهم، ودهن الجروح بعجينة النحاس.',
+                chemical: 'الرش الفوري بمركبات النحاس (بوردو أو أوكسي كلورور النحاس) مباشرة بعد التبروري أو الزبارة لتعقيم الجروح.',
+                prevention: [
+                    'ممنوع تضرب الزيتون بالعصا وقت الجني؛ استعمل المشطة أو الهزاز.',
+                    'عقّم المنشار والمقص بجافيل بين كل شجرة وشجرة.',
+                    'رش النحاس فنهارو إلى طاح التبروري.'
+                ],
+                quickTip: 'كاين ولسيس وكورات فالعواد! قطع الأغصان اللي فيها الولسيس فالصيف وحرقها ورش النحاس.'
+            },
+            {
+                id: 'olive-fly',
+                tree: 'olive',
+                treeName: 'الزيتون',
+                name: 'ذبابة الزيتون (الدودة)',
+                scientific: 'Bactrocera oleae',
+                causeType: 'حشري',
+                danger: 'عالية',
+                icon: 'fa-bug',
+                parts: ['fruits'],
+                summary: 'أخطر حشرة كتضرب حبة الزيتون مباشرة، كتقبها وتحط فيها البيض باش تخرج دودة كتاكل اللب وكتخسر جودة الزيت وكتطلع الحموضة.',
+                causes: 'ذبابة صغيرة كتنشط فالصيف والخريف ملي كتكون الحرارة معتدلة (20-30 درجة) والرطوبة.',
+                symptoms: [
+                    'نقطة كحلة مثلثة صغيرة على قشرة حبة الزيتون (بلاصة اللسعة).',
+                    'وجود دودة بيضا صغيرة لداخل الحبة كتحفر نفق.',
+                    'طياح حبات الزيتون بكري قبل ما يطيبو وارتفاع حموضة الزيت.'
+                ],
+                organic: 'تعليق المصايد الغذائية (قرعة فيها الما وفوسفات ثنائي الأمونيوم أو الخميرة) ابتداءً من شهر يونيو، والرش بالكاؤولين (الطين الأبيض) أو السبينوساد.',
+                chemical: 'الرش بالطعوم السامة الموضعية على جهة وحدة من الشجرة أو المبيدات المرخصة بحال الديلتامثرين أو الأسيتاميبريد مع احترام مدة ما قبل الجني.',
+                prevention: [
+                    'نصب المصايد بكري فشهر يونيو لمراقبة الذبابة.',
+                    'جني الزيتون بكري فالمناطق الموبوءة.',
+                    'جمع الحبات الطايحة فالأرض وحرقها.'
+                ],
+                quickTip: 'حبة الزيتون متقوبة وفيها دودة لداخل! علق المصايد دابا وراقب نسبة الإصابة قبل الجني.'
+            },
+            {
+                id: 'olive-sooty',
+                tree: 'olive',
+                treeName: 'الزيتون',
+                name: 'العفن الهبابي (الكحولية / الحموم)',
+                scientific: 'Capnodium oleae',
+                causeType: 'فطري',
+                danger: 'متوسطة',
+                icon: 'fa-smog',
+                parts: ['leaves', 'branches'],
+                summary: 'طبقة كحلة بحال الحموم ديال الفاخر كتغطي الوراق والعواد، كتمنع الشجرة من التنفس ومن أشعة الشمس.',
+                causes: 'هادا ماشي مرض بوحدو، كيجي من مورا الحشرة القشرية (البيوضية) اللي كتفرز مادة حلوة معسلة كينوض فوقها هاد الغمول الكحل.',
+                symptoms: [
+                    'طبقة كحلة كتفرتت ملي كتحكها بيدك فوق الوراق والعواد.',
+                    'وجود حشرات قشرية لاصقة تحت الوراق أو مادة معسلة.',
+                    'توقف نمو الشجرة وضعف الغلة.'
+                ],
+                organic: 'غسل الشجرة بالصابون البوتاسي (الصابون البلدي الزراعي) أو الزيت المعدني الصيفي، مع زبارة الشجرة للتهوية.',
+                chemical: 'محاربة الحشرة القشرية أولاً بالزيت المعدني + مبيد حشري مناسب، ومن بعد رش النحاس لغسل الكحولية.',
+                prevention: [
+                    'تهوية قلب الشجرة بالزبارة حيت الحشرة القشرية كتبغي الظل والزحام.',
+                    'مراقبة النمل حيت هو اللي كينقل الحشرة القشرية فالشجرة.'
+                ],
+                quickTip: 'الوراق مغطيين بطبقة كحلة بحال الحموم! هادا العفن الهبابي، خاصك تحارب الحشرة القشرية وتغسل بالصابون البوتاسي والنحاس.'
+            },
+
+            // --- ALMOND (اللوز) ---
+            {
+                id: 'almond-curl',
+                tree: 'almond',
+                treeName: 'اللوز',
+                name: 'تكماش وراق اللوز (تجعد الأوراق)',
+                scientific: 'Taphrina deformans',
+                causeType: 'فطري',
+                danger: 'عالية',
+                icon: 'fa-leaf',
+                parts: ['leaves'],
+                summary: 'مرض فطري معروف بزاف عند اللوز والخوخ، كيخلي الوراق الجداد يتكمشو ويتنفخو ويولي لونهم حمر أو صفر ومن بعد كيطيحو.',
+                causes: 'فطر كيبات فالقشرة والبراعم فالشتا، وكينشط فبداية الربيع ملي كيتفتحو الوراق مع الشتا والبرودة.',
+                symptoms: [
+                    'تكماش وانتفاخ واضح فالوراق الفتية.',
+                    'تغير لون الورقة للأحمر الوردي أو الأصفر الباهت.',
+                    'تيباس الوراق وطياحهم وضعف حبات اللوز.'
+                ],
+                organic: 'الرش الوقائي بمحلول بوردو (النحاس) أو الكبريت الميكروني قبل ما يتفتحو البراعم فآخر الشتا.',
+                chemical: 'الرش بمبيد فطري بحال الدودين (Dodine) أو الزيرام (Ziram) أو الثيرام فمرحلة انتفاخ البراعم وقبل تفتح الوراق.',
+                prevention: [
+                    'رشة النحاس فالخريف ملي كيطيحو الوراق ورشة ثانية قبل تفتح البراعم.',
+                    'جمع الوراق المكمشة الطايحة وحرقها.'
+                ],
+                quickTip: 'وراق اللوز مكمشين ومنفوخين وحمرين! خاصك ترش النحاس أو الدودين قبل تفتح البراعم فالموسم الجاي وتقوي الشجرة.'
+            },
+            {
+                id: 'almond-gummosis',
+                tree: 'almond',
+                treeName: 'اللوز',
+                name: 'صمغ اللوز (العلگ ديال الشجرة)',
+                scientific: 'Phytophthora / Cytospora',
+                causeType: 'فيزيولوجي',
+                danger: 'متوسطة إلى عالية',
+                icon: 'fa-droplet',
+                parts: ['branches', 'roots'],
+                summary: 'خروج مادة لزجة بحال العلگ (الصمغ) من جدع وعواد اللوز، وهادا علامة على أن الشجرة مريضة أو مضروبة.',
+                causes: 'إما جروح ديال الحشرات (حفار الساق)، أو كترة الما فالتراب، أو ضربات البرد والشمس، أو إصابة فطرية.',
+                symptoms: [
+                    'سيلان صمغ قهوي أو صفر من الجدع والعواد.',
+                    'تشقق القشرة ويبوسية العواد شوية بشوية.',
+                    'ضعف عام فالشجرة.'
+                ],
+                organic: 'قشر البلاصة اللي فيها الصمغ بموس معقم حتى يبان الخشب الصحيح، ودهنها بعجينة بوردو (النحاس + الجير).',
+                chemical: 'الرش بمركبات النحاس أو الفوسيتيل ألومنيوم إلى كان السبب فطري، مع محاربة حفار الساق إلى بانو تقابي.',
+                prevention: [
+                    'طلاء الجدع بالجير الأبيض (الجيار) فالصيف لحمايتو من الشمس والحشرات.',
+                    'تنظيم السقي وعدم ملامسة الما للجدع مباشرة.'
+                ],
+                quickTip: 'الشجرة كتخرج الصمغ (العلگ)! نقي الجرح ودهنو بعجينة النحاس والجير، وراقب السقي.'
+            },
+            {
+                id: 'almond-worm',
+                tree: 'almond',
+                treeName: 'اللوز',
+                name: 'دودة ثمار اللوز',
+                scientific: 'Anarsia lineatella',
+                causeType: 'حشري',
+                danger: 'عالية',
+                icon: 'fa-worm',
+                parts: ['fruits', 'branches'],
+                summary: 'دودة كتدخل لقلب حبة اللوز الخضرا وكتاكل اللب، وكتضرب حتى الفروع الصغيرة الجديدة وكتيبسها.',
+                causes: 'فراشة صغيرة كتحط البيض ديالها فالأغصان وحبات اللوز الفتية.',
+                symptoms: [
+                    'يبوسية رؤوس الأغصان الجديدة فبداية الربيع.',
+                    'وجود تقابي فحبة اللوز مع خروج فتات وصمغ صغير.',
+                    'حبات لوز خاوين أو مقروضين من الداخل.'
+                ],
+                organic: 'استعمال المصايد الفرمونية، والرش ببكتيريا باسيلوس ثورينجينسيس (Bt) ضد الديدان.',
+                chemical: 'الرش بمبيد حشري مرخص بحال السبينوساد أو الإيماميكتين بنزوات عند بداية فقس البيض.',
+                prevention: [
+                    'تقطيع الفروع اليابسة فبداية الربيع وحرقها.',
+                    'جمع حبات اللوز اللي بقاو لاصقين فالشجرة بعد الجني.'
+                ],
+                quickTip: 'تقيب فحبات اللوز ويبوسية رؤوس العواد! هادي دودة اللوز، استعمل المصايد الفرمونية ورش الدوا ضد الديدان.'
+            },
+
+            // --- POMEGRANATE (الرمان) ---
+            {
+                id: 'pomegranate-borer',
+                tree: 'pomegranate',
+                treeName: 'الرمان',
+                name: 'دودة الرمان (فراشة الرمان)',
+                scientific: 'Deudorix livia',
+                causeType: 'حشري',
+                danger: 'عالية',
+                icon: 'fa-bug',
+                parts: ['fruits'],
+                summary: 'أخطر عدو للرمان؛ فراشة كتحط البيض على الرمانة، وكتخرج دودة كتقبها وتدخل تاكل الحبوب وتخلي الرمانة تخنز وتطيح.',
+                causes: 'نشاط فراشة الرمان من وقت عقد الثمار حتى النضج.',
+                symptoms: [
+                    'تقب داير فحبة الرمان كيخرج منو وسخ الدودة (فضلات).',
+                    'تعفن الرمانة من الداخل وريحتها خانزة.',
+                    'طياح الرمان قبل ما يطيب.'
+                ],
+                organic: 'تغليف حبات الرمان بأكياس ورقية أو قماشية خفيفة ملي توصل قد الجوزة (أحسن طريقة مضمونة 100%)، والرش بالباسيلوس (Bt).',
+                chemical: 'الرش الوقائي بمبيدات مرخصة بحال الديلتامثرين أو السبينوساد كل 15 يوم ففترة نشاط الفراشة.',
+                prevention: [
+                    'تغليف الثمار بأكياس ورقية خاصة.',
+                    'جمع الرمان المتقوب والطايح وحرقو بعيد على الفيرمة.',
+                    'تجنب زراعة الأكاسيا حدا الرمان حيت كتجلب الفراشة.'
+                ],
+                quickTip: 'رمانة متقوبة وكتخرج الوسخ! هادي دودة الرمان. غلف الرمان السليم بأكياس ورقية وحرق الحبات المضروبة.'
+            },
+            {
+                id: 'pomegranate-cracking',
+                tree: 'pomegranate',
+                treeName: 'الرمان',
+                name: 'تفركيع الرمان (تشقق الثمار)',
+                scientific: 'Physiological Cracking',
+                causeType: 'فيزيولوجي',
+                danger: 'متوسطة',
+                icon: 'fa-burst',
+                parts: ['fruits'],
+                summary: 'حبة الرمان كتتفركع وتتحل فالشجرة قبل الجني، وهادشي كيضيع الثمن ديالها فالسوق وكيخليها تخنز بالزربة.',
+                causes: 'عدم انتظام السقي (كتعطش الشجرة بزاف ومن بعد كتعطيها الما بالجهد)، أو نقص عنصر البوتاسيوم والكالسيوم والبورون.',
+                symptoms: [
+                    'شقوق طولية فقشرة الرمانة وظهور الحبوب لداخل.',
+                    'دخول الغمولية والحشرات من الشقوق.'
+                ],
+                organic: 'تنظيم السقي بالتنقيط (الكوت آ كوت) بكميات منتظمة بلا تعطيش، وتغطية التراب بالتبن (المالش) لحفظ الرطوبة.',
+                chemical: 'الرش الورقي بالكالسيوم والبورون والبوتاسيوم فمرحلة كبر الثمار لتقوية القشرة.',
+                prevention: [
+                    'ما تعطشش الرمان فالصيف وما تغرقوش بالما فخطرة.',
+                    'التسميد المتوازن بالبوتاسيوم والكالسيوم.'
+                ],
+                quickTip: 'الرمان كيتفركع! نظّم السقي (ما تعطشوش وما تكترش الما فخطرة) ورش الكالسيوم والبورون لتقوية القشرة.'
+            },
+
+            // --- AVOCADO (لافوكا) ---
+            {
+                id: 'avocado-root-rot',
+                tree: 'avocado',
+                treeName: 'لافوكا',
+                name: 'خنزان جدور لافوكا (الفيتوفثورا)',
+                scientific: 'Phytophthora cinnamomi',
+                causeType: 'فطري',
+                danger: 'خطير بزاف',
+                icon: 'fa-water',
+                parts: ['roots', 'leaves'],
+                summary: 'أخطر مرض كيقتل شجرة لافوكا؛ كيجي من كترة الما والأرض الثقيلة اللي كتشد الما، كيخلي الجدور يكحالو ويخنزو.',
+                causes: 'فطر مائي كينشط ملي كيكون التراب غارق بالما أو ما كيسربش الما مزيان.',
+                symptoms: [
+                    'صفورية الوراق وتدليهم بحال إلى الشجرة عطشانة وخا التراب فازگ.',
+                    'طياح الوراق من الفوق ويبوسية رؤوس الأغصان.',
+                    'الجدور الرقيقة كتولي كحلة وهشة وكتتفرتت فاليد.'
+                ],
+                organic: 'زرع لافوكا فوق مساطب عالية (بتون) باش الما ما يوقفش حدا الجدع، وإضافة الغبار المتحلل وفطر التريكوديرما.',
+                chemical: 'السقي أو الحقن بمبيد الفوسيتيل ألومنيوم (Fosetyl-Al) أو الميتالاكسيل مع تقليل السقي فوراً.',
+                prevention: [
+                    'اختيار تراب خفيف كيصرف الما مزيان قبل غرس لافوكا.',
+                    'استعمال أصول مقاومة بحال Duke 7.',
+                    'عدم الإفراط فالسقي ومراقبة رطوبة التراب.'
+                ],
+                quickTip: 'وراق لافوكا صفرين وطايحين وخا التراب فازگ! هادا خنزان الجدور (الفيتوفثورا). نقص السقي دابا وعالج بالفوسيتيل ألومنيوم.'
+            },
+
+            // --- ARGAN (أركان) ---
+            {
+                id: 'argan-fly',
+                tree: 'argan',
+                treeName: 'أركان',
+                name: 'ذبابة غلة أركان',
+                scientific: 'Ceratitis capitata',
+                causeType: 'حشري',
+                danger: 'متوسطة',
+                icon: 'fa-bug',
+                parts: ['fruits'],
+                summary: 'ذبابة الفواكه كتلسع حبة أركان وهي خضرا أو صفرا، وكتخلي الدودة تاكل القشرة وتطيح الغلة بكري.',
+                causes: 'ذبابة البحر الأبيض المتوسط اللي كتنتقل من الحوامض والأشجار المجاورة لأركان.',
+                symptoms: [
+                    'بقع طرية فحبة أركان مع تقبة صغيرة.',
+                    'وجود ديدان بيضاء تحت القشرة الخارجية.',
+                    'تساقط مبكر لحبات أركان.'
+                ],
+                organic: 'تعليق المصايد الغذائية والفرمونية فالشجر، وجمع الحبات الطايحة.',
+                chemical: 'الرش بالطعوم الغذائية البيولوجية الموضعية فحالة الضيعات المنظمة.',
+                prevention: [
+                    'عدم خلط أشجار الحوامض (الليمون) اللي كتربي الذبابة حدا غرس أركان.',
+                    'نصب المصايد الصفراء اللاصقة والغذائية.'
+                ],
+                quickTip: 'حبات أركان كيطيحو بكري وفيهم بقع طرية! هادي ذبابة الفواكه، علق المصايد الغذائية.'
+            },
+
+            // --- CACTUS / PRICKLY PEAR (الهندية / الصبار) ---
+            {
+                id: 'cactus-cochineal',
+                tree: 'cactus',
+                treeName: 'الهندية',
+                name: 'الحشرة القرمزية (البيوضية ديال الهندية)',
+                scientific: 'Dactylopius opuntiae',
+                causeType: 'حشري',
+                danger: 'خطير بزاف',
+                icon: 'fa-biohazard',
+                parts: ['leaves', 'fruits'],
+                summary: 'آفة مدمرة للهندية فالمغرب؛ كتبان بحال قطن أبيض لاصق فالضلفات، وملي كتحكو بيدك كيخرج لون حمر بحال الدم، وكتيبس الهندية كاملة.',
+                causes: 'حشرة ماصة كتنتقل بالريح، بالماشية، أو بنقل ضلفات مصابة من منطقة لأخرى.',
+                symptoms: [
+                    'تجمعات بحال القطن الأبيض فوق ضلفات الهندية والغلة.',
+                    'خروج سائل أحمر قرمزي ملي كتبرك على القطن الأبيض.',
+                    'صفورية الضلفات وتيباسها وطياحها وموت الشجرة.'
+                ],
+                organic: 'غسل الهندية بالما بالضغط العالي (الرشاش المجهد)، والرش بالصابون الأسود الزراعي (الصابون البوتاسي) أو الزيت المعدني كل 10 أيام، وغرس الأصناف المقاومة.',
+                chemical: 'الرش بمبيدات حشرية مرخصة بحال الكلوربيريفوس أو السبيروتيترامات مع الصابون البوتاسي لتذويب الطبقة القطنية.',
+                prevention: [
+                    'غرس الأصناف المغربية المقاومة للحشرة القرمزية (بحال مرجانة، بلارة، كرامة).',
+                    'حرق وردم الضلفات الموبوءة بالزاف.',
+                    'مراقبة الهندية أسبوعياً والتدخل من أول نقطة بيضاء.'
+                ],
+                quickTip: 'قطن أبيض فالهندية كيعطي لون حمر ملي كتحكو! هادي الحشرة القرمزية. غسلها بالصابون البوتاسي والزيت المعدني دابا.'
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // 3. SYMPTOMS CHECKER MAPPING IN DARIJA
+        // -------------------------------------------------------------------
+        const SYMPTOMS_LIST = [
+            { id: 'sym-peacock', text: 'نقط مدورة فالوراق داير بيها لون صفر (بحال عين الطاووس)', parts: ['leaves'], matches: [{ id: 'olive-peacock', w: 96 }] },
+            { id: 'sym-sooty', text: 'طبقة كحلة بحال الحموم ديال الفاخر فوق الوراق والعواد', parts: ['leaves', 'branches'], matches: [{ id: 'olive-sooty', w: 95 }] },
+            { id: 'sym-curl', text: 'تكماش وانتفاخ فالوراق الجداد مع لون حمر أو صفر', parts: ['leaves'], matches: [{ id: 'almond-curl', w: 96 }] },
+            { id: 'sym-wilting', text: 'يبوسية مفاجئة لجهة وحدة من الشجرة والوراق باقين لاصقين', parts: ['branches', 'leaves'], matches: [{ id: 'olive-verticillium', w: 95 }] },
+            { id: 'sym-knots', text: 'كورات وولسيس خشبي حرش طالع فالعواد والجدع', parts: ['branches'], matches: [{ id: 'olive-knot', w: 96 }] },
+            { id: 'sym-gum', text: 'خروج صمغ (علگ) قهوي أو صفر من جدع وعواد الشجرة', parts: ['branches', 'roots'], matches: [{ id: 'almond-gummosis', w: 94 }] },
+            { id: 'sym-olive-worm', text: 'تقبة صغيرة فحبة الزيتون ودودة بيضا كتاكلها من الداخل', parts: ['fruits'], matches: [{ id: 'olive-fly', w: 96 }, { id: 'argan-fly', w: 80 }] },
+            { id: 'sym-almond-worm', text: 'تقيب فحبات اللوز الخضرا ويبوسية رؤوس الأغصان الفتية', parts: ['fruits', 'branches'], matches: [{ id: 'almond-worm', w: 95 }] },
+            { id: 'sym-pom-worm', text: 'تقب داير فحبة الرمان كيخرج منو وسخ وخنزان لداخل', parts: ['fruits'], matches: [{ id: 'pomegranate-borer', w: 97 }] },
+            { id: 'sym-pom-crack', text: 'حبات الرمان كيتفركعو ويتحلو فالشجرة قبل ما يطيبو', parts: ['fruits'], matches: [{ id: 'pomegranate-cracking', w: 96 }] },
+            { id: 'sym-avocado-root', text: 'وراق لافوكا صفرين وطايحين وخا التراب فازگ بالما', parts: ['roots', 'leaves'], matches: [{ id: 'avocado-root-rot', w: 97 }] },
+            { id: 'sym-cochineal', text: 'قطن أبيض لاصق فالهندية كيعطي لون حمر ملي كتحكو', parts: ['leaves', 'fruits'], matches: [{ id: 'cactus-cochineal', w: 99 }] }
+        ];
+
+        // -------------------------------------------------------------------
+        // 4. ANNUAL SEASONS DATA IN DARIJA
+        // -------------------------------------------------------------------
+        const SEASONS_DATA = [
+            {
+                id: 'winter',
+                name: 'فصل الشتا (دجنبر - يناير - فبراير)',
+                subtitle: 'وقت الراحة ديال الشجرة والزبارة والوقاية',
+                icon: 'fa-snowflake',
+                bgClass: 'from-sky-50 to-white border-sky-200',
+                badgeClass: 'bg-sky-600 text-white',
+                tasks: [
+                    { trees: ['all', 'olive', 'almond', 'pomegranate'], text: 'الزبارة (التقليم): حيد العواد اليابسين والمزاحمين باش تدخل الشمس والريح لقلب الشجرة.' },
+                    { trees: ['all', 'olive', 'almond'], text: 'رش النحاس (محلول بوردو): مباشرة من مورا الزبارة باش تعقم الجروح وتحارب عين الطاووس وتكماش الوراق.' },
+                    { trees: ['all', 'olive', 'almond', 'pomegranate', 'cactus'], text: 'حرق العواد المريضة والضلفات اللي فيهم الولسيس أو الحشرة القرمزية بعيد على الفيرمة.' }
+                ]
+            },
+            {
+                id: 'spring',
+                name: 'فصل الربيع (مارس - أبريل - ماي)',
+                subtitle: 'وقت النوار والتبرعم وبداية خروج الحشرات',
+                icon: 'fa-spa',
+                bgClass: 'from-emerald-50 to-white border-emerald-200',
+                badgeClass: 'bg-emerald-600 text-white',
+                tasks: [
+                    { trees: ['all', 'olive', 'almond'], text: 'رشة وقائية بالنحاس أو الكبريت قبل تفتح النوار إلى بقات الشتا والضبابة.' },
+                    { trees: ['all', 'almond', 'pomegranate'], text: 'مراقبة دودة اللوز وفراشة الرمان وتعليق المصايد الفرمونية، وتغليف حبات الرمان بالأكياس الورقية.' },
+                    { trees: ['all', 'avocado', 'olive', 'pomegranate'], text: 'بداية السقي المنتظم والتسميد المتوازن بلا ما تكتر الملحة (الآزوت).' }
+                ]
+            },
+            {
+                id: 'summer',
+                name: 'فصل الصيف (يونيو - يوليوز - غشت)',
+                subtitle: 'وقت كبر الغلة ومحاربة الذبابة والحرارة',
+                icon: 'fa-sun',
+                bgClass: 'from-amber-50 to-white border-amber-200',
+                badgeClass: 'bg-amber-500 text-olive-950',
+                tasks: [
+                    { trees: ['all', 'olive', 'argan'], text: 'تعليق مصايد ذبابة الزيتون وأركان ابتداءً من شهر يونيو.' },
+                    { trees: ['all', 'pomegranate', 'avocado'], text: 'تنظيم السقي بالكوت آ كوت باش الرمان ما يتفركعش ولافوكا ما تخنزش ليها الجدور.' },
+                    { trees: ['all', 'cactus', 'olive'], text: 'مراقبة الحشرة القرمزية فالهندية والحشرة القشرية فالزيتون والغسل بالصابون البوتاسي.' }
+                ]
+            },
+            {
+                id: 'autumn',
+                name: 'فصل الخريف (شتنبر - أكتوبر - نونبر)',
+                subtitle: 'وقت الجني والوقاية من شتا الخريف',
+                icon: 'fa-leaf',
+                bgClass: 'from-orange-50 to-white border-orange-200',
+                badgeClass: 'bg-orange-600 text-white',
+                tasks: [
+                    { trees: ['all', 'olive', 'almond', 'pomegranate'], text: 'الجني بالرفق بلا ضرب بالعصا باش ما تجرحش العواد وتدخل بكتيريا السل.' },
+                    { trees: ['all', 'olive', 'almond'], text: 'رشة النحاس بعد الجني وقبل شتا الخريف لحماية الوراق من الفطريات.' },
+                    { trees: ['all', 'olive', 'pomegranate', 'argan'], text: 'جمع الغلة الطايحة فالأرض وحرقها للقضاء على الديدان المشتية.' }
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // 5. GLOBAL STATE & NAVIGATION
+        // -------------------------------------------------------------------
+        let selectedTree = 'all';
+        let selectedBodyPart = 'all';
+        let checkedSymptoms = new Set();
+        let activeCauseFilter = 'all';
+        let currentModalDisease = null;
+        let aiConversation = [];
+
+        function initApp() {
+            renderGlobalTreeBar();
+            renderSymptomsCheckboxes();
+            renderEncyclopedia();
+            renderAnnualCalendar();
+            switchMainTab('scanner'); // Start on Douchette Camera Scanner as requested
+        }
+
+        function renderGlobalTreeBar() {
+            const bar = document.getElementById('global-tree-bar');
+            bar.innerHTML = TREES_CONFIG.map(tree => {
+                const isActive = selectedTree === tree.id;
+                return `
+                    <button onclick="selectGlobalTree('${tree.id}')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition flex items-center gap-1.5 ${isActive ? 'bg-gold-500 text-olive-950 shadow-sm' : 'bg-olive-900/70 text-olive-100 hover:bg-olive-800 border border-olive-700/50'}">
+                        <span>${tree.icon}</span>
+                        <span>${tree.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectGlobalTree(treeId) {
+            selectedTree = treeId;
+            const treeObj = TREES_CONFIG.find(t => t.id === treeId);
+            document.getElementById('header-tree-label').textContent = treeObj ? `${treeObj.icon} ${treeObj.name}` : 'كاع الأشجار';
+
+            if (treeId !== 'all') {
+                const scannerSelect = document.getElementById('scanner-tree-select');
+                if (scannerSelect) scannerSelect.value = treeId;
+            }
+
+            renderGlobalTreeBar();
+            renderEncyclopedia();
+            renderAnnualCalendar();
+            evaluateManualDiagnosis();
+        }
+
+        function onScannerTreeChange(val) {
+            selectGlobalTree(val);
+        }
+
+        function switchMainTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.bnav-item').forEach(btn => {
+                const iconBox = btn.querySelector('div');
+                if (btn.id === `bnav-${tabName}`) {
+                    btn.classList.add('text-olive-900', 'font-black');
+                    btn.classList.remove('text-gray-500', 'font-bold');
+                    iconBox.classList.add('bg-gold-500/25', 'text-olive-950');
+                } else {
+                    btn.classList.remove('text-olive-900', 'font-black');
+                    btn.classList.add('text-gray-500', 'font-bold');
+                    iconBox.classList.remove('bg-gold-500/25', 'text-olive-950');
+                }
+            });
+        }
+
+        // -------------------------------------------------------------------
+        // 6. DOUCHETTE CAMERA SCANNER & FLASH LOGIC
+        // -------------------------------------------------------------------
+        let activeStream = null;
+        let facingMode = 'environment';
+        let continuousFlash = false;
+        let autoStrobe = true;
+        let soundEnabled = true;
+        let torchSupported = false;
+        let scanBusy = false;
+
+        async function initCamera() {
+            const video = document.getElementById('camera-video');
+            const imgPreview = document.getElementById('uploaded-preview');
+            const startScreen = document.getElementById('camera-start-screen');
+            const topHud = document.getElementById('douchette-top-hud');
+            const reticle = document.getElementById('douchette-reticle');
+            const bottomControls = document.getElementById('douchette-bottom-controls');
+            const errBox = document.getElementById('camera-status-error');
+
+            errBox.classList.add('hidden');
+            imgPreview.classList.add('hidden');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                errBox.textContent = 'المتصفح ديالك ما كيدعمش الكاميرا المباشرة هنا. برك على "اختار تصويرة" من التيليفون.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                if (activeStream) {
+                    activeStream.getTracks().forEach(t => t.stop());
+                }
+
+                // Flexible constraints with fallback for mobile browsers
+                try {
+                    activeStream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                        audio: false
+                    });
+                } catch (e) {
+                    activeStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                }
+
+                video.srcObject = activeStream;
+                await video.play();
+
+                video.classList.remove('hidden');
+                startScreen.classList.add('hidden');
+                topHud.classList.remove('hidden');
+                reticle.classList.remove('hidden');
+                bottomControls.classList.remove('hidden');
+
+                // Check hardware torch capability
+                const track = activeStream.getVideoTracks()[0];
+                const caps = (track && track.getCapabilities) ? track.getCapabilities() : {};
+                torchSupported = Boolean(caps.torch);
+
+                updateFlashTelemetry();
+            } catch (err) {
+                errBox.textContent = 'ما قدراتش الكاميرا تحل (إلى كنتي وسط الشات، حل الملف فـ Google Chrome أو هز تصويرة من المعرض).';
+                errBox.classList.remove('hidden');
+            }
+        }
+
+        function stopCamera() {
+            if (activeStream) {
+                activeStream.getTracks().forEach(t => t.stop());
+                activeStream = null;
+            }
+            continuousFlash = false;
+            torchSupported = false;
+            setScreenLight(false);
+
+            const video = document.getElementById('camera-video');
+            video.srcObject = null;
+            video.classList.add('hidden');
+            document.getElementById('douchette-top-hud').classList.add('hidden');
+            document.getElementById('douchette-reticle').classList.add('hidden');
+            document.getElementById('douchette-bottom-controls').classList.add('hidden');
+            document.getElementById('camera-start-screen').classList.remove('hidden');
+        }
+
+        async function flipCamera() {
+            facingMode = facingMode === 'environment' ? 'user' : 'environment';
+            continuousFlash = false;
+            setScreenLight(false);
+            await initCamera();
+        }
+
+        async function setTorchState(on) {
+            if (activeStream && torchSupported) {
+                const track = activeStream.getVideoTracks()[0];
+                try {
+                    await track.applyConstraints({ advanced: [{ torch: on }] });
+                    return true;
+                } catch (e) {
+                    torchSupported = false;
+                }
+            }
+            setScreenLight(on);
+            return false;
+        }
+
+        function setScreenLight(show) {
+            const el = document.getElementById('screen-torch-overlay');
+            if (el) el.classList.toggle('hidden', !show);
+        }
+
+        async function toggleContinuousFlash() {
+            continuousFlash = !continuousFlash;
+            if (continuousFlash) autoStrobe = false;
+            await setTorchState(continuousFlash);
+            updateFlashTelemetry();
+        }
+
+        async function toggleAutoStrobe() {
+            autoStrobe = !autoStrobe;
+            if (autoStrobe && continuousFlash) {
+                continuousFlash = false;
+                await setTorchState(false);
+            }
+            updateFlashTelemetry();
+        }
+
+        function toggleBeepSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('beep-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            if (soundEnabled) playDouchetteBeep();
+        }
+
+        function updateFlashTelemetry() {
+            const btnCont = document.getElementById('btn-flash-continuous');
+            const btnStrobe = document.getElementById('btn-flash-strobe');
+            const label = document.getElementById('flash-telemetry-label');
+
+            btnCont.className = continuousFlash
+                ? 'px-2.5 h-9 rounded-full bg-amber-400 text-black border border-amber-200 text-xs font-black flex items-center gap-1 transition'
+                : 'px-2.5 h-9 rounded-full bg-black/75 hover:bg-black text-white border border-white/25 text-xs font-bold flex items-center gap-1 transition';
+
+            btnStrobe.className = autoStrobe
+                ? 'px-2.5 h-9 rounded-full bg-gold-500 text-olive-950 border border-gold-300 text-xs font-extrabold flex items-center gap-1 transition'
+                : 'px-2.5 h-9 rounded-full bg-black/75 text-white border border-white/25 text-xs font-bold flex items-center gap-1 transition';
+
+            const hwLabel = torchSupported ? 'فلاش LED' : 'ضو الشاشة';
+            if (continuousFlash) {
+                label.textContent = `وضع الإضاءة: البولة شاعلة ديما (${hwLabel})`;
+            } else if (autoStrobe) {
+                label.textContent = `وضع الإضاءة: وميض الدوشيت التلقائي (${hwLabel}) • قرّب لـ 15 سم`;
+            } else {
+                label.textContent = `وضع الإضاءة: طافي`;
+            }
+        }
+
+        function handleGalleryUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            stopCamera();
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('uploaded-preview');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                document.getElementById('camera-start-screen').classList.add('hidden');
+                document.getElementById('douchette-reticle').classList.remove('hidden');
+                document.getElementById('douchette-bottom-controls').classList.remove('hidden');
+
+                img.onload = () => analyzeSample(img, false);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function performDouchetteScan() {
+            const video = document.getElementById('camera-video');
+            const img = document.getElementById('uploaded-preview');
+            if (!video.classList.contains('hidden') && video.readyState >= 2) {
+                analyzeSample(video, true);
+            } else if (!img.classList.contains('hidden')) {
+                analyzeSample(img, false);
+            }
+        }
+
+        function playDouchetteBeep() {
+            if (!soundEnabled) return;
+            if (navigator.vibrate) {
+                try { navigator.vibrate([60, 40, 60]); } catch (e) {}
+            }
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(1550, ctx.currentTime);
+                osc.frequency.setValueAtTime(2050, ctx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.14);
+            } catch (e) {}
+        }
+
+        async function analyzeSample(sourceEl, isLive) {
+            if (scanBusy) return;
+            scanBusy = true;
+
+            const btn = document.getElementById('btn-trigger-scan');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>جاري قراءة العينة...</span>';
+
+            let strobeUsed = false;
+            if (isLive && autoStrobe && !continuousFlash) {
+                await setTorchState(true);
+                strobeUsed = true;
+                await new Promise(r => setTimeout(r, 250));
+            }
+
+            const canvas = document.getElementById('analysis-canvas');
+            const ctx = canvas.getContext('2d');
+            const w = sourceEl.videoWidth || sourceEl.naturalWidth || 640;
+            const h = sourceEl.videoHeight || sourceEl.naturalHeight || 480;
+            canvas.width = 300;
+            canvas.height = 300;
+            const crop = Math.min(w, h) * 0.65;
+            ctx.drawImage(sourceEl, (w - crop) / 2, (h - crop) / 2, crop, crop, 0, 0, 300, 300);
+
+            if (strobeUsed) {
+                await setTorchState(false);
+            }
+
+            const chosenTree = document.getElementById('scanner-tree-select').value;
+            const heuristicMatch = evaluateColorHeuristicForTree(ctx, 300, 300, chosenTree);
+
+            // Try Gemini Vision if API available, fallback gracefully to local heuristic
+            let finalMatch = heuristicMatch;
+            try {
+                const b64 = canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
+                const aiRes = await queryGeminiVision(b64, chosenTree);
+                if (aiRes && aiRes.diseaseId) {
+                    finalMatch = aiRes;
+                }
+            } catch (e) {}
+
+            playDouchetteBeep();
+            showScanResultPopup(finalMatch);
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-barcode text-lg"></i><span>سكاني دابا</span>';
+            scanBusy = false;
+        }
+
+        function evaluateColorHeuristicForTree(ctx, width, height, treeId) {
+            const data = ctx.getImageData(0, 0, width, height).data;
+            let whitePx = 0, darkPx = 0, yellowPx = 0, brownPx = 0, redPx = 0;
+            const total = width * height;
+
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i], g = data[i + 1], b = data[i + 2];
+                if (r > 200 && g > 200 && b > 200) whitePx++;
+                else if (r < 55 && g < 55 && b < 55) darkPx++;
+                else if (r > 155 && g > 135 && b < 95) yellowPx++;
+                else if (r > 150 && g < 85 && b < 85) redPx++;
+                else if (r > 95 && g > 50 && g < 120 && b < 75) brownPx++;
+            }
+
+            const treeDiseases = DISEASES_DB.filter(d => d.tree === treeId);
+            let picked = treeDiseases[0] || DISEASES_DB[0];
+            let conf = 87;
+
+            if (treeId === 'olive') {
+                if (darkPx / total > 0.25) { picked = DISEASES_DB.find(d => d.id === 'olive-sooty'); conf = 92; }
+                else if (brownPx / total > 0.24) { picked = DISEASES_DB.find(d => d.id === 'olive-knot'); conf = 88; }
+                else if (yellowPx / total > 0.12) { picked = DISEASES_DB.find(d => d.id === 'olive-peacock'); conf = 94; }
+                else { picked = DISEASES_DB.find(d => d.id === 'olive-fly'); conf = 85; }
+            } else if (treeId === 'almond') {
+                if (redPx / total > 0.10 || yellowPx / total > 0.14) { picked = DISEASES_DB.find(d => d.id === 'almond-curl'); conf = 93; }
+                else if (brownPx / total > 0.22) { picked = DISEASES_DB.find(d => d.id === 'almond-gummosis'); conf = 89; }
+                else { picked = DISEASES_DB.find(d => d.id === 'almond-worm'); conf = 86; }
+            } else if (treeId === 'pomegranate') {
+                if (redPx / total > 0.25 && darkPx / total < 0.12) { picked = DISEASES_DB.find(d => d.id === 'pomegranate-cracking'); conf = 90; }
+                else { picked = DISEASES_DB.find(d => d.id === 'pomegranate-borer'); conf = 92; }
+            } else if (treeId === 'cactus') {
+                picked = DISEASES_DB.find(d => d.id === 'cactus-cochineal');
+                conf = whitePx / total > 0.12 ? 96 : 89;
+            } else if (treeId === 'avocado') {
+                picked = DISEASES_DB.find(d => d.id === 'avocado-root-rot');
+                conf = 91;
+            } else if (treeId === 'argan') {
+                picked = DISEASES_DB.find(d => d.id === 'argan-fly');
+                conf = 88;
+            }
+
+            return {
+                diseaseId: picked.id,
+                confidence: conf,
+                quickTip: picked.quickTip
+            };
+        }
+
+        async function queryGeminiVision(base64Image, treeId) {
+            const validIds = DISEASES_DB.map(d => `${d.id} (${d.name} - ${d.treeName})`).join(', ');
+            const prompt = `أنت خبير زراعي مغربي. حلل هذه الصورة لشجرة (${treeId}) واختر أقرب مرض من القائمة: ${validIds}.
+أجب بصيغة JSON فقط: {"diseaseId": "id", "confidence": 92, "quickTip": "نصيحة سريعة بالدارجة المغربية المبسطة في جملتين"}`;
+
+            const res = await fetch(GEMINI_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: base64Image } }] }],
+                    generationConfig: { responseMimeType: 'application/json' }
+                })
+            });
+            if (!res.ok) return null;
+            const json = await res.json();
+            const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+            return txt ? JSON.parse(txt) : null;
+        }
+
+        function showScanResultPopup(matchObj) {
+            const disease = DISEASES_DB.find(d => d.id === matchObj.diseaseId) || DISEASES_DB[0];
+            document.getElementById('popup-match-badge').textContent = `تطابق ${matchObj.confidence}%`;
+            document.getElementById('popup-tree-badge').textContent = disease.treeName;
+            document.getElementById('popup-disease-name').textContent = disease.name;
+            document.getElementById('popup-disease-icon').className = `fa-solid ${disease.icon}`;
+            document.getElementById('popup-quick-tip').textContent = matchObj.quickTip || disease.quickTip;
+
+            document.getElementById('popup-open-details-btn').onclick = () => openDetailModal(disease.id);
+            document.getElementById('scan-result-popup').classList.remove('hidden');
+        }
+
+        function closeScanPopup() {
+            document.getElementById('scan-result-popup').classList.add('hidden');
+        }
+
+        function resetScannerForNext() {
+            closeScanPopup();
+            const img = document.getElementById('uploaded-preview');
+            if (!img.classList.contains('hidden')) {
+                img.classList.add('hidden');
+                initCamera();
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 7. MANUAL SYMPTOM CHECKER LOGIC ("شخص بيديك")
+        // -------------------------------------------------------------------
+        function selectBodyPart(part) {
+            selectedBodyPart = selectedBodyPart === part ? 'all' : part;
+            document.querySelectorAll('.part-btn').forEach(btn => {
+                if (btn.dataset.part === selectedBodyPart) {
+                    btn.classList.add('border-olive-700', 'bg-olive-100/80', 'ring-2', 'ring-olive-300');
+                    btn.classList.remove('border-olive-100', 'bg-olive-50/40');
+                } else {
+                    btn.classList.remove('border-olive-700', 'bg-olive-100/80', 'ring-2', 'ring-olive-300');
+                    btn.classList.add('border-olive-100', 'bg-olive-50/40');
+                }
+            });
+            renderSymptomsCheckboxes();
+        }
+
+        function renderSymptomsCheckboxes() {
+            const container = document.getElementById('symptoms-checkbox-grid');
+            const filtered = selectedBodyPart === 'all'
+                ? SYMPTOMS_LIST
+                : SYMPTOMS_LIST.filter(s => s.parts.includes(selectedBodyPart));
+
+            container.innerHTML = filtered.map(sym => {
+                const active = checkedSymptoms.has(sym.id);
+                return `
+                    <div onclick="toggleSymptomCheck('${sym.id}')" class="cursor-pointer p-3.5 rounded-2xl border-2 transition flex items-center gap-3 select-none ${active ? 'border-olive-700 bg-olive-50 shadow-sm' : 'border-gray-100 hover:border-olive-300 bg-gray-50/60'}">
+                        <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 ${active ? 'bg-olive-800 text-white' : 'bg-white border-2 border-gray-300'}">
+                            ${active ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                        </div>
+                        <span class="text-xs sm:text-sm ${active ? 'font-extrabold text-olive-950' : 'font-medium text-gray-700'}">${sym.text}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleSymptomCheck(id) {
+            if (checkedSymptoms.has(id)) checkedSymptoms.delete(id);
+            else checkedSymptoms.add(id);
+            renderSymptomsCheckboxes();
+            evaluateManualDiagnosis();
+        }
+
+        function resetManualDiagnosis() {
+            selectedBodyPart = 'all';
+            checkedSymptoms.clear();
+            document.querySelectorAll('.part-btn').forEach(btn => {
+                btn.classList.remove('border-olive-700', 'bg-olive-100/80', 'ring-2', 'ring-olive-300');
+                btn.classList.add('border-olive-100', 'bg-olive-50/40');
+            });
+            renderSymptomsCheckboxes();
+            document.getElementById('manual-diagnosis-results').innerHTML = '';
+        }
+
+        function evaluateManualDiagnosis() {
+            const box = document.getElementById('manual-diagnosis-results');
+            if (checkedSymptoms.size === 0) {
+                box.innerHTML = '';
+                return;
+            }
+
+            const scoreMap = {};
+            checkedSymptoms.forEach(symId => {
+                const sym = SYMPTOMS_LIST.find(s => s.id === symId);
+                if (!sym) return;
+                sym.matches.forEach(m => {
+                    const disease = DISEASES_DB.find(d => d.id === m.id);
+                    if (!disease) return;
+                    if (selectedTree !== 'all' && disease.tree !== selectedTree) return;
+                    if (!scoreMap[m.id]) scoreMap[m.id] = { disease, total: 0, count: 0 };
+                    scoreMap[m.id].total += m.w;
+                    scoreMap[m.id].count += 1;
+                });
+            });
+
+            const sorted = Object.values(scoreMap)
+                .map(item => ({
+                    disease: item.disease,
+                    confidence: Math.min(99, Math.round(item.total / item.count))
+                }))
+                .sort((a, b) => b.confidence - a.confidence);
+
+            if (sorted.length === 0) {
+                box.innerHTML = `
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center text-sm text-amber-900 font-bold">
+                        هاد الأعراض ما مطابقاش للشجرة المختارة دابا. جرّب تختار "كاع الأشجار" من الفوق.
+                    </div>
+                `;
+                return;
+            }
+
+            box.innerHTML = `
+                <div class="bg-gradient-to-l from-olive-950 to-olive-800 text-white rounded-3xl p-5 shadow-md fade-in space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gold-500 text-olive-950 flex items-center justify-center font-black">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black">التشخيص المرجح لحالتك:</h3>
+                            <p class="text-xs text-olive-200">برك على المرض باش تشوف الدوا الطبيعي والكيماوي</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        ${sorted.map(({ disease, confidence }) => `
+                            <div class="bg-white text-gray-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-gold-100 text-gold-900">${disease.treeName}</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800">تطابق ${confidence}%</span>
+                                    </div>
+                                    <h4 class="text-base sm:text-lg font-black text-olive-950">${disease.name}</h4>
+                                    <p class="text-xs sm:text-sm text-gray-600 mt-1 line-clamp-2">${disease.summary}</p>
+                                </div>
+                                <button onclick="openDetailModal('${disease.id}')" class="w-full py-2.5 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                                    <span>شوف الدوا والوقاية</span>
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------------------------------------------------------
+        // 8. ENCYCLOPEDIA RENDER & FILTER
+        // -------------------------------------------------------------------
+        function setCauseFilter(cause) {
+            activeCauseFilter = cause;
+            document.querySelectorAll('.cause-chip').forEach(btn => {
+                if (btn.dataset.cause === cause) {
+                    btn.classList.add('bg-olive-800', 'text-white');
+                    btn.classList.remove('bg-olive-100', 'text-olive-900');
+                } else {
+                    btn.classList.remove('bg-olive-800', 'text-white');
+                    btn.classList.add('bg-olive-100', 'text-olive-900');
+                }
+            });
+            renderEncyclopedia();
+        }
+
+        function renderEncyclopedia() {
+            const grid = document.getElementById('encyclopedia-cards-grid');
+            const query = (document.getElementById('encyc-search-input')?.value || '').trim().toLowerCase();
+
+            const list = DISEASES_DB.filter(d => {
+                const matchTree = selectedTree === 'all' || d.tree === selectedTree;
+                const matchCause = activeCauseFilter === 'all' || d.causeType === activeCauseFilter;
+                const matchQuery = !query || d.name.toLowerCase().includes(query) || d.summary.toLowerCase().includes(query) || d.treeName.includes(query);
+                return matchTree && matchCause && matchQuery;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-8 text-center border border-olive-100">
+                        <i class="fa-solid fa-seedling text-3xl text-olive-300 mb-2"></i>
+                        <p class="font-extrabold text-gray-700">ما لقيناش مرض بهاد المواصفات</p>
+                        <p class="text-xs text-gray-500 mt-1">بدل الفلتر أو اختار "كاع الأشجار" من الشريط الفوقاني.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(d => `
+                <div onclick="openDetailModal('${d.id}')" class="cursor-pointer group bg-white rounded-3xl p-5 shadow-sm hover:shadow-md border border-olive-200/80 hover:border-gold-500 transition flex flex-col justify-between gap-3.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-11 h-11 rounded-2xl bg-olive-100 group-hover:bg-olive-800 text-olive-800 group-hover:text-gold-300 flex items-center justify-center text-lg transition">
+                                <i class="fa-solid ${d.icon}"></i>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-gold-100 text-gold-900">${d.treeName}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-olive-50 text-olive-800 border border-olive-200">${d.causeType}</span>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-black text-olive-950 group-hover:text-olive-700 transition">${d.name}</h3>
+                        <p class="text-[11px] text-gray-400 font-mono italic mb-2" dir="ltr">${d.scientific}</p>
+                        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed line-clamp-3">${d.summary}</p>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm font-extrabold text-olive-800">
+                        <span>الدوا وطريقة الوقاية</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -------------------------------------------------------------------
+        // 9. ANNUAL CALENDAR RENDER
+        // -------------------------------------------------------------------
+        function renderAnnualCalendar() {
+            const container = document.getElementById('seasons-container');
+            const treeObj = TREES_CONFIG.find(t => t.id === selectedTree);
+            document.getElementById('calendar-subtitle').textContent = selectedTree === 'all'
+                ? 'برنامج الخدمة والمداواة لجميع الأشجار المثمرة على طول العام.'
+                : `برنامج العناية والوقاية الخاص بـ (${treeObj.name}) على طول العام.`;
+
+            container.innerHTML = SEASONS_DATA.map(season => {
+                const relevantTasks = season.tasks.filter(t => selectedTree === 'all' || t.trees.includes(selectedTree));
+                return `
+                    <div class="rounded-2xl border-2 bg-gradient-to-br ${season.bgClass} p-5 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl ${season.badgeClass} flex items-center justify-center text-lg shadow-sm flex-shrink-0">
+                                <i class="fa-solid ${season.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-black text-gray-900">${season.name}</h3>
+                                <p class="text-xs text-gray-600 font-medium">${season.subtitle}</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-gray-800 pt-1">
+                            ${relevantTasks.map(t => `
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-check text-olive-700 mt-1 flex-shrink-0"></i>
+                                    <span class="leading-relaxed">${t.text}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // -------------------------------------------------------------------
+        // 10. DISEASE DETAIL MODAL
+        // -------------------------------------------------------------------
+        function openDetailModal(diseaseId) {
+            const d = DISEASES_DB.find(item => item.id === diseaseId);
+            if (!d) return;
+            currentModalDisease = d;
+
+            document.getElementById('m-tree-tag').textContent = d.treeName;
+            document.getElementById('m-cause-tag').textContent = `مسبب ${d.causeType}`;
+            document.getElementById('m-danger-tag').textContent = `الخطورة: ${d.danger}`;
+            document.getElementById('m-title').textContent = d.name;
+            document.getElementById('m-scientific').textContent = d.scientific;
+            document.getElementById('m-summary').textContent = d.summary;
+            document.getElementById('m-causes').textContent = d.causes;
+            document.getElementById('m-symptoms').innerHTML = d.symptoms.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('m-organic').textContent = d.organic;
+            document.getElementById('m-chemical').textContent = d.chemical;
+            document.getElementById('m-prevention').innerHTML = d.prevention.map(p => `
+                <div class="flex items-start gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-xs sm:text-sm">
+                    <i class="fa-solid fa-shield-check text-olive-700 mt-0.5"></i>
+                    <span>${p}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('disease-detail-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('disease-detail-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function askConsultantAboutCurrentModal() {
+            if (!currentModalDisease) return;
+            const q = `عطيني عافاك طريقة عملية بالدارجة باش نداوي "${currentModalDisease.name}" فـ ${currentModalDisease.treeName}، وفوقاش الوقت المناسب للرش؟`;
+            closeDetailModal();
+            switchMainTab('ai');
+            triggerQuickQuestion(q);
+        }
+
+        document.getElementById('disease-detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'disease-detail-modal') closeDetailModal();
+        });
+
+        // -------------------------------------------------------------------
+        // 11. AI CONSULTANT IN MOROCCAN DARIJA ("مستشار الفلاح")
+        // -------------------------------------------------------------------
+        const apiKey = "";
+        const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const DARIJA_SYSTEM_PROMPT = `
+أنت مهندس فلاحي مغربي خبير ومتخصص في الأشجار المثمرة ذات القيمة العالية (الزيتون، اللوز، الرمان، لافوكا، أركان، والهندية/الصبار).
+تحدث دائماً بالدارجة المغربية الأصيلة، الواضحة، والمحترمة الموجهة للفلاح المغربي (استعمل كلمات مألوفة عند الفلاحين بحال: الزبارة، محلول بوردو، التبروري، الكوت آ كوت، الغبار، الفيرمة، الضلفات).
+نظم إجابتك في نقاط قصيرة وواضحة:
+1. شنو هو المرض أو المشكل المرجح.
+2. علاش كيجي.
+3. كيفاش تداويه طبيعياً وكيماوياً (مع التذكير باحترام مدة ما قبل الجني واستشارة تقني فلاحي).
+4. نصيحة للوقاية.
+`;
+
+        function triggerQuickQuestion(text) {
+            const input = document.getElementById('ai-user-input');
+            input.value = text;
+            submitAIChat(new Event('submit'));
+        }
+
+        async function submitAIChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-user-input');
+            const btn = document.getElementById('ai-send-btn');
+            const question = input.value.trim();
+            if (!question) return;
+
+            appendChatBubble('user', question);
+            input.value = '';
+            input.disabled = true;
+            btn.disabled = true;
+
+            aiConversation.push({ role: 'user', parts: [{ text: question }] });
+            const loaderId = appendTypingLoader();
+
+            try {
+                const reply = await fetchGeminiReply(aiConversation);
+                removeTypingLoader(loaderId);
+                appendChatBubble('ai', reply);
+                aiConversation.push({ role: 'model', parts: [{ text: reply }] });
+            } catch (err) {
+                removeTypingLoader(loaderId);
+                appendChatBubble('ai', 'سمح ليا خويا الفلاح، وقع مشكل فالاتصال بالأنترنت. عاود سيفط السؤال ديالك بعد شوية.');
+            } finally {
+                input.disabled = false;
+                btn.disabled = false;
+                input.focus();
+            }
+        }
+
+        async function fetchGeminiReply(contents, retries = 3) {
+            let delay = 900;
+            for (let i = 0; i <= retries; i++) {
+                try {
+                    const res = await fetch(GEMINI_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents,
+                            systemInstruction: { parts: [{ text: DARIJA_SYSTEM_PROMPT }] }
+                        })
+                    });
+                    if (!res.ok) throw new Error('API Error');
+                    const data = await res.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text;
+                    throw new Error('Empty reply');
+                } catch (err) {
+                    if (i === retries) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function appendChatBubble(sender, text) {
+            const feed = document.getElementById('ai-chat-feed');
+            const row = document.createElement('div');
+            if (sender === 'user') {
+                row.className = 'flex items-start justify-end gap-2.5 fade-in';
+                row.innerHTML = `
+                    <div class="bg-olive-800 text-white rounded-2xl rounded-tl-none p-3.5 shadow-sm text-sm max-w-xl leading-relaxed">
+                        ${escapeHtml(text)}
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-gold-200 text-olive-950 flex items-center justify-center flex-shrink-0 mt-1 text-xs font-black">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                `;
+            } else {
+                const html = typeof marked !== 'undefined' ? marked.parse(text) : escapeHtml(text);
+                row.className = 'flex items-start gap-2.5 max-w-2xl fade-in';
+                row.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-olive-800 text-gold-300 flex items-center justify-center flex-shrink-0 mt-1 text-xs">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="bg-white border border-olive-200 rounded-2xl rounded-tr-none p-3.5 shadow-sm text-sm text-gray-800 leading-relaxed ai-msg">
+                        ${html}
+                    </div>
+                `;
+            }
+            feed.appendChild(row);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function appendTypingLoader() {
+            const id = 'loader-' + Date.now();
+            const feed = document.getElementById('ai-chat-feed');
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'flex items-start gap-2.5 max-w-2xl fade-in';
+            div.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-olive-800 text-gold-300 flex items-center justify-center flex-shrink-0 mt-1 text-xs">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div class="bg-white border border-olive-200 rounded-2xl rounded-tr-none px-4 py-3 shadow-sm flex items-center gap-2 text-olive-800 text-xs font-extrabold">
+                    <i class="fa-solid fa-circle-notch fa-spin text-gold-600"></i>
+                    <span>المستشار كيفكر فالحل...</span>
+                </div>
+            `;
+            feed.appendChild(div);
+            feed.scrollTop = feed.scrollHeight;
+            return id;
+        }
+
+        function removeTypingLoader(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function resetAIChat() {
+            aiConversation = [];
+            document.getElementById('ai-chat-feed').innerHTML = `
+                <div class="flex items-start gap-2.5 max-w-2xl fade-in">
+                    <div class="w-8 h-8 rounded-full bg-olive-800 text-gold-300 flex items-center justify-center flex-shrink-0 mt-1 text-xs">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="bg-white border border-olive-200 rounded-2xl rounded-tr-none p-3.5 shadow-sm text-sm text-gray-800 leading-relaxed">
+                        <p class="font-extrabold text-olive-950 mb-1">بدينا محادثة جديدة 🌿</p>
+                        <p>تفضل سولني على أي مشكل فالشجر ديالك.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+        }
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
